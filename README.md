@@ -31,7 +31,17 @@ Main files:
 
 ## Deployment
 
-GitHub Actions builds and deploys `dist/` to GitHub Pages on pushes to `main`. The workflow can also be run manually. The custom domain is `kinexmachines.com`.
+GitHub Actions builds the site on pushes to `main`, publishes the required build files to `codex/pages-release`, and requests a GitHub Pages build. Pages serves that branch at `kinexmachines.com`. The workflow can also be run manually.
+
+To publish an already-verified local build with an authenticated GitHub CLI:
+
+```sh
+npm run build
+node scripts/publish-static.mjs
+gh api --method POST repos/Kinex-Machines/website/pages/builds
+```
+
+The publisher uses a separate temporary Git index and leaves the working tree and its index intact. It publishes only the current site's files. Research material and unused assets are excluded.
 
 Domain DNS:
 
