@@ -48,3 +48,5 @@ Email DNS records are managed separately. GitHub Pages manages the site's TLS ce
 ## Assets
 
 The site uses the Kinex mark and a local Manrope font. The font's license is in `public/fonts/OFL.txt`. The repository's MIT license does not replace the font license.
+
+The social preview is `public/media/kinex-social-preview.png`, a 1200 by 630 image generated from those assets. Regenerate it with `python scripts/render_social_preview.py` after installing Python Playwright and its Chromium browser. Set `CHROMIUM_PATH` only when selecting an existing browser installation.

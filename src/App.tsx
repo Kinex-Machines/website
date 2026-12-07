@@ -24,7 +24,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           <section className="intro-background" aria-labelledby="background-title">
             <h2 id="background-title">Our background:</h2>
             <ul>
-              <li>Shipped AI models &amp; infrastructure for frontier companies/labs</li>
+              <li>Shipped AI models &amp; infrastructure for frontier companies (YC-backed)/labs</li>
               <li>
                 Robotics &amp; AI Research @ Tsinghua, SJTU, EleutherAI, Uni. of Maryland &amp; more; Published @
                 NeurIPS, AACL, EACL, &amp; more
