@@ -31,17 +31,16 @@ Main files:
 
 ## Deployment
 
-GitHub Actions builds the site on pushes to `main`, publishes the required build files to `codex/pages-release`, and requests a GitHub Pages build. Pages serves that branch at `kinexmachines.com`. The workflow can also be run manually.
+Source code lives in `Kinex-Machines/website`. GitHub Pages serves the compiled site from the `codex/pages-release` branch of `Kinex-Machines/kinex-machines.github.io` at `kinexmachines.com`. The publishing repository was separated after the original repository's deployment queue became stuck.
 
 To publish an already-verified local build with an authenticated GitHub CLI:
 
 ```sh
 npm run build
 node scripts/publish-static.mjs
-gh api --method POST repos/Kinex-Machines/website/pages/builds
 ```
 
-The publisher uses a separate temporary Git index and leaves the working tree and its index intact. It publishes only the current site's files. Research material and unused assets are excluded.
+The publisher uses a separate temporary Git index and leaves the working tree and its index intact. It publishes only the current site's files. Research material and unused assets are excluded. Pushing that branch triggers GitHub's built-in Pages deployment. A source-only push to `main` does not publish the website; run the commands above after verifying changes.
 
 Domain DNS:
 

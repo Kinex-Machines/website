@@ -7,6 +7,8 @@ import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 const branch = 'codex/pages-release';
+const publishingRepository = 'Kinex-Machines/kinex-machines.github.io';
+const publishingRemote = `https://github.com/${publishingRepository}.git`;
 const files = [
   'index.html', 'privacy/index.html', 'terms/index.html', 'imprint/index.html',
   'privacy.html', 'terms.html', 'imprint.html', 'CNAME', '.nojekyll',
@@ -27,12 +29,12 @@ git('read-tree', '--empty');
 git('add', '--', ...files);
 const tree = git('write-tree');
 let parent;
-if (git('ls-remote', '--heads', 'origin', `refs/heads/${branch}`)) {
-  git('fetch', 'origin', `refs/heads/${branch}`);
+if (git('ls-remote', '--heads', publishingRemote, `refs/heads/${branch}`)) {
+  git('fetch', publishingRemote, `refs/heads/${branch}`);
   parent = git('rev-parse', 'FETCH_HEAD');
 }
 const source = git('rev-parse', '--short', 'HEAD');
 const commit = git('commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', `Publish static site from ${source}`);
-git('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', 'origin', `${commit}:refs/heads/${branch}`);
+git('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', publishingRemote, `${commit}:refs/heads/${branch}`);
 git('update-ref', `refs/heads/${branch}`, commit);
-console.log(`Published ${files.length} build files to ${branch} (${commit}).`);
+console.log(`Published ${files.length} build files to ${publishingRepository}:${branch} (${commit}).`);
