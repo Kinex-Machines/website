@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45.7 40.3 118.7 126.9" role="img" aria-labelledby="title desc">
+  <title id="title">Kinex Machines black mark</title>
+  <desc id="desc">Geometric Kinex K with an extended vertical stroke, on a transparent background.</desc>
+  <g fill="#000000">
+    <path id="vertical-stroke" d="M47.7 42.3 79.6 59.3V148.7L47.7 165.2Z"/>
+    <path id="upper-diagonal" d="M89.2 98 126.1 50.8H162.4L111.6 112.5Z"/>
+    <path id="lower-diagonal" d="M89.2 109.8 162.4 156.5H126.1L89.2 131.2Z"/>
+  </g>
+</svg>
