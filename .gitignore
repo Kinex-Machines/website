@@ -1,0 +1,12 @@
+node_modules/
+.venv*/
+work/
+.antislop-pixel/
+research/observations/
+__pycache__/
+.DS_Store
+dist/
+.ssr/
+.env
+.env.*
+!.env.example
