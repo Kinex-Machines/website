@@ -59,3 +59,5 @@ Email DNS records are managed separately. GitHub Pages manages the site's TLS ce
 The site uses the Kinex mark and a local Manrope font. The font's license is in `public/fonts/OFL.txt`. The repository's MIT license does not replace the font license.
 
 The social preview is `public/media/kinex-social-preview.png`, a 1200 by 630 image generated from those assets. Regenerate it with `python scripts/render_social_preview.py` after installing Python Playwright and its Chromium browser. Set `CHROMIUM_PATH` only when selecting an existing browser installation.
+
+The original pixel robot artwork is in `public/art`. Regenerate its SVG stills and 64-frame PNG sprite sheets with `python scripts/draw_pixel_robots.py` using Python with Pillow installed. `PixelRobotics.tsx` and `PixelRobotics.css` play the eight-second loops, with still artwork for reduced-motion settings or when JavaScript is disabled. The artwork uses the page background color and translucent charcoal outlines.

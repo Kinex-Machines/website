@@ -14,6 +14,8 @@ const files = [
   'privacy.html', 'terms.html', 'imprint.html', 'CNAME', '.nojekyll',
   'robots.txt', 'sitemap.xml', 'brand/kinex-black.svg', 'brand/favicon.svg',
   'fonts/manrope-latin.woff2', 'fonts/OFL.txt', 'media/kinex-social-preview.png',
+  'art/pixel-picking-arm.svg', 'art/pixel-sorting-arm.svg',
+  'art/pixel-picking-motion.png', 'art/pixel-sorting-motion.png',
   ...readdirSync(path.join(output, 'assets')).map(name => `assets/${name}`),
 ];
 for (const file of files) {

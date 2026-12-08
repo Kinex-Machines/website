@@ -1,13 +1,14 @@
 import { company } from './content';
 import { LegalFooter } from './components/LegalFooter';
 import { LegalPage } from './components/LegalPage';
+import { PixelRobotics } from './components/PixelRobotics';
 import { isLegalPath, normalizePath } from './legal';
 
 export default function App({ pathname = '/' }: { pathname?: string }) {
   const path = normalizePath(pathname);
   if (isLegalPath(path)) return <LegalPage pathname={path} />;
   return (
-    <div className="intro-page">
+    <div className="intro-page intro-page--pixel">
       <main className="intro" id="main">
         <header className="intro-brand">
           <img src="/brand/kinex-black.svg" width="42" height="46" alt="" />
@@ -47,6 +48,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           </a>
         </div>
       </main>
+      <PixelRobotics />
       <LegalFooter />
     </div>
   );
