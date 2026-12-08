@@ -30,12 +30,11 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
                 NeurIPS, AACL, EACL, &amp; more
               </li>
               <li>
-                Competed in FIRST Robotics and the International Olympiad on Astronomy and
-                Astrophysics.
+                Founded Malaysia’s first research program backed by 50+ researchers from frontier
+                labs/top unis, bootstrapped a side business, scaled to ~$15K MRR
               </li>
               <li>
-                PETRONAS scholar (~$1M in scholarships); founded a nonprofit and Malaysia’s first
-                research program backed by 50+ researchers from frontier labs/top unis.
+                Competed in the International Olympiad on Astronomy and Astrophysics.
               </li>
             </ul>
           </section>
