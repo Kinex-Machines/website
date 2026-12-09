@@ -2,7 +2,7 @@
 export const company = {
   name: 'Kinex Machines',
   domain: 'https://kinexmachines.com',
-  email: 'dunlinmy88@gmail.com',
+  email: 'contact@kinexmachines.com',
   founder: 'Dun Li Chan',
   social: 'https://x.com/dunlichan',
 };

@@ -93,10 +93,6 @@ p { margin: 0 0 22px; text-wrap: pretty; }
 .intro-background a:hover { text-decoration-color: currentColor; }
 
 .intro-email {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  max-width: 100%;
   overflow-wrap: anywhere;
   text-decoration-color: #939993;
 }

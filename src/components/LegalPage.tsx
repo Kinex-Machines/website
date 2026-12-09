@@ -172,7 +172,7 @@ export function LegalPage({ pathname }: { pathname: LegalPath }) {
         </header>
         <article className="legal-copy">
           <h1>{page.title}</h1>
-          <p className="legal-updated">Updated <time dateTime="2026-12-08">8 December 2026</time></p>
+          <p className="legal-updated">Updated <time dateTime="2026-12-09">9 December 2026</time></p>
           {pathname === '/privacy/' ? <Privacy /> : pathname === '/terms/' ? <Terms /> : <Imprint />}
         </article>
         <a className="legal-back" href="/">Back to home</a>

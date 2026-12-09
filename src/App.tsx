@@ -41,11 +41,11 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           </section>
           <p>
             We’re working towards factory pilots. If you run a factory or want to build
-            with us, we’d like to hear from you.
+            with us, we’d like to hear from you. Email us at{' '}
+            <a className="intro-email" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
           </p>
-          <a className="intro-email" href={`mailto:${company.email}`}>
-            {company.email}
-          </a>
         </div>
       </main>
       <PixelRobotics />
