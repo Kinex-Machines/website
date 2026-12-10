@@ -38,16 +38,14 @@
 
 @media (max-width: 600px) {
   .ascii-robotics {
-    aspect-ratio: 96 / 37;
+    aspect-ratio: 96 / 35;
     overflow: clip;
-    margin-top: 18px;
-    margin-bottom: 18px;
   }
   .ascii-robotics__wide { display: none; }
   .ascii-robotics__compact { display: block; }
   .ascii-robotics pre {
     font-size: calc(100cqw / 96);
-    /* All compact frames fit in rows 8–40; crop only the blank outer rows. */
-    transform: translateY(calc(-100cqw / 16));
+    /* Rows 8–40 contain the motion; leave a blank row around the full cycle. */
+    transform: translateY(calc(-7 * 100cqw / 96));
   }
 }
