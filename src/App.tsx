@@ -33,7 +33,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
               </li>
               <li>
                 Founded Malaysia’s first research program backed by 50+ researchers from frontier
-                labs/top unis; bootstrapped a tutoring business, scaled to ~$15K MRR
+                labs/top unis; bootstrapped a tutoring business, scaled to ~$10K MRR
               </li>
               <li>
                 Competed in the International Olympiad on Astronomy and Astrophysics; Gold medalist in the National Physics Olympiad
