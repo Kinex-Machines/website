@@ -14,6 +14,7 @@ const files = [
   'privacy.html', 'terms.html', 'imprint.html', 'CNAME', '.nojekyll',
   'robots.txt', 'sitemap.xml', 'brand/kinex-black.svg', 'brand/favicon.svg',
   'fonts/manrope-latin.woff2', 'fonts/OFL.txt', 'media/kinex-social-preview.png',
+  'licenses/yam-model.txt',
   'art/pixel-picking-arm.svg', 'art/pixel-sorting-arm.svg',
   'art/pixel-picking-motion.png', 'art/pixel-sorting-motion.png',
   ...readdirSync(path.join(output, 'assets')).map(name => `assets/${name}`),
@@ -37,6 +38,6 @@ if (git('ls-remote', '--heads', publishingRemote, `refs/heads/${branch}`)) {
 }
 const source = git('rev-parse', '--short', 'HEAD');
 const commit = git('commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', `Publish static site from ${source}`);
-git('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', publishingRemote, `${commit}:refs/heads/${branch}`);
+git('push', publishingRemote, `${commit}:refs/heads/${branch}`);
 git('update-ref', `refs/heads/${branch}`, commit);
 console.log(`Published ${files.length} build files to ${publishingRepository}:${branch} (${commit}).`);

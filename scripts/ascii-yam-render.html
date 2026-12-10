@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Kinex YAM workcell artwork renderer</title>
+<style>
+  body { margin: 0; background: #f7f8f7; }
+  pre { margin: 0; font: 10px/10px 'Courier New', monospace; color: #555a55; white-space: pre; }
+  canvas { display: block; width: 1320px; height: 520px; }
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<pre id="ascii"></pre>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from '/node_modules/three/examples/jsm/loaders/STLLoader.js';
+import { makeTask, animateTask } from './yam-tasks.mjs';
+
+const COLS = 320, ROWS = 60, FRAMES = 144;
+const scene = new THREE.Scene();
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(COLS * 6, ROWS * 10);
+renderer.setClearColor(0xffffff, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.append(renderer.domElement);
+const camera = new THREE.OrthographicCamera(-1.95, 1.95, .8864, -.8864, .1, 30);
+camera.position.set(2.1, 2.5, 5.8);
+camera.lookAt(0, .24, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6a6a6a, 2.4));
+const key = new THREE.DirectionalLight(0xffffff, 3.0);
+key.position.set(-3, 6, 4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .8);
+fill.position.set(4, 2, -5);
+scene.add(fill);
+
+const materials = {
+  black: new THREE.MeshStandardMaterial({ color: 0x393939, roughness: .7, metalness: .12 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: .65, metalness: .12 }),
+};
+const xml = new DOMParser().parseFromString(await (await fetch('/work/yam-model/yam.xml')).text(), 'text/xml');
+const stl = new STLLoader();
+const geometries = new Map(await Promise.all([...xml.querySelectorAll('asset > mesh')].map(async element => {
+  const file = element.getAttribute('file');
+  const geometry = await stl.loadAsync(`/work/yam-model/assets/${file}`);
+  return [file.replace('.stl', ''), geometry];
+})));
+
+const numbers = (node, attribute, fallback) => (node.getAttribute(attribute) || fallback).split(/\s+/).map(Number);
+function transform(node, object) {
+  object.position.fromArray(numbers(node, 'pos', '0 0 0'));
+  const [w, x, y, z] = numbers(node, 'quat', '1 0 0 0');
+  object.quaternion.set(x, y, z, w).normalize();
+}
+
+function buildBody(node, joints) {
+  const fixed = new THREE.Group();
+  transform(node, fixed);
+  const moving = new THREE.Group();
+  fixed.add(moving);
+  for (const child of node.children) {
+    if (child.tagName === 'joint') {
+      joints.set(child.getAttribute('name'), { object: moving, slide: child.getAttribute('class') === 'finger' });
+    } else if (child.tagName === 'geom' && child.getAttribute('class') === 'visual') {
+      const visual = new THREE.Mesh(geometries.get(child.getAttribute('mesh')), materials[child.getAttribute('material') || 'black']);
+      transform(child, visual);
+      moving.add(visual);
+    } else if (child.tagName === 'body') {
+      moving.add(buildBody(child, joints));
+    }
+  }
+  return fixed;
+}
+
+const floorInk = new THREE.LineBasicMaterial({ color: 0x9a9a9a, transparent: true, opacity: .55 });
+const floorDots = new THREE.PointsMaterial({ color: 0x777777, transparent: true, opacity: .5, size: 2.4, sizeAttenuation: false });
+const robots = [];
+for (let row = 0; row < 2; row++) {
+  for (let col = 0; col < 3; col++) {
+    const station = new THREE.Group();
+    station.position.set((col - 1) * .98, 0, (row - .5) * .76);
+    scene.add(station);
+    const platform = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-.44, -.002, -.35), new THREE.Vector3(.44, -.002, -.35),
+      new THREE.Vector3(.44, -.002, .37), new THREE.Vector3(-.44, -.002, .37),
+    ]);
+    station.add(new THREE.LineLoop(platform, floorInk));
+    const marks = [];
+    for (let x = -.4; x < .44; x += .065) for (let z = -.31; z < .37; z += .065) marks.push(x, -.003, z);
+    const grid = new THREE.BufferGeometry();
+    grid.setAttribute('position', new THREE.Float32BufferAttribute(marks, 3));
+    station.add(new THREE.Points(grid, floorDots));
+    const base = new THREE.Mesh(new THREE.BoxGeometry(.13, .014, .13), materials.black);
+    base.position.set(-.17, .005, -.11);
+    station.add(base);
+    const joints = new Map();
+    const robot = buildBody(xml.querySelector('worldbody > body'), joints);
+    robot.rotation.x = -Math.PI / 2;
+    robot.rotation.z = -.28;
+    robot.position.copy(base.position).add(new THREE.Vector3(0, .012, 0));
+    station.add(robot);
+    const tip = new THREE.Object3D();
+    tip.position.z = .1347;
+    joints.get('joint6').object.add(tip);
+    const task = makeTask(row * 3 + col, station);
+    robots.push({ joints, station, tip, task, home: station.position.clone() });
+  }
+}
+
+function pose(frame) {
+  scene.updateMatrixWorld(true);
+  robots.forEach(arm => animateTask(arm, frame, FRAMES));
+}
+
+const sample = document.createElement('canvas');
+sample.width = COLS; sample.height = ROWS;
+const context = sample.getContext('2d', { willReadFrequently: true });
+const glyphs = ' .,:;ilftCG08@';
+window.renderFrame = (frame, compact = false) => {
+  const columns = compact ? 160 : COLS;
+  const rows = compact ? 48 : ROWS;
+  renderer.setSize(columns * 6, rows * 10);
+  sample.width = columns; sample.height = rows;
+  camera.left = compact ? -1.0 : -1.65;
+  camera.right = -camera.left;
+  camera.top = compact ? .5 : .515625;
+  camera.bottom = -camera.top;
+  camera.position.set(...(compact ? [1.2, 2.0, 5.8] : [2.1, 2.0, 6.8]));
+  camera.lookAt(0, .21, 0);
+  camera.updateProjectionMatrix();
+  robots.forEach(({station,home},i) => {
+    station.visible = !compact || i < 2;
+    station.position.copy(home);
+    if (compact) station.position.set((i - .5) * .94, 0, 0);
+  });
+  pose(frame);
+  renderer.render(scene, camera);
+  context.clearRect(0, 0, columns, rows);
+  context.drawImage(renderer.domElement, 0, 0, columns, rows);
+  const pixels = context.getImageData(0, 0, columns, rows).data;
+  const lines = [];
+  for (let y = 0; y < rows; y++) {
+    let line = '';
+    for (let x = 0; x < columns; x++) {
+      const p = (y * columns + x) * 4;
+      const alpha = pixels[p + 3] / 255;
+      const darkness = 1 - pixels[p] / 255;
+      const weight = alpha * (.44 + .56 * darkness);
+      const index = Math.min(glyphs.length - 1, Math.round(weight * (glyphs.length - 1)));
+      line += alpha > .025 ? glyphs[Math.max(1, index)] : ' ';
+    }
+    lines.push(line.trimEnd());
+  }
+  const text = lines.join('\n');
+  document.querySelector('#ascii').textContent = text;
+  return text;
+};
+window.armSettings = { columns: COLS, rows: ROWS, compactColumns: 160, compactRows: 48, count: FRAMES, fps: 20 };
+window.taskReport = () => robots.map(({task}) => {
+  const maxTipError = Math.max(...task.cache.filter(Boolean).map(x=>x.error));
+  const worst = task.cache.findIndex(x=>x?.error === maxTipError);
+  return {name:task.name, frames:task.cache.filter(Boolean).length, maxTipError, worstFrame:worst, angles:task.cache[worst]?.q};
+});
+window.sampleFK = q => {
+  const arm = robots[0];
+  q.forEach((angle,i)=>arm.joints.get(`joint${i+1}`).object.rotation.z = angle);
+  scene.updateMatrixWorld(true);
+  const point = arm.station.worldToLocal(arm.tip.getWorldPosition(new THREE.Vector3()));
+  const direction = new THREE.Vector3(0,0,1).applyQuaternion(arm.tip.getWorldQuaternion(new THREE.Quaternion()));
+  return {point:point.toArray(),direction:direction.toArray()};
+};
+window.renderFrame(0);
+</script>
+</html>

@@ -33,7 +33,7 @@ Main files:
 
 Source code lives in `Kinex-Machines/website`. GitHub Pages serves the compiled site from the `codex/pages-release` branch of `Kinex-Machines/kinex-machines.github.io` at `kinexmachines.com`. The publishing repository was separated after the original repository's deployment queue became stuck.
 
-To publish an already-verified local build with an authenticated GitHub CLI:
+To publish an already-verified local build using your configured Git credentials:
 
 ```sh
 npm run build
@@ -60,4 +60,6 @@ The site uses the Kinex mark and a local Manrope font. The font's license is in 
 
 The social preview is `public/media/kinex-social-preview.png`, a 1200 by 630 image generated from those assets. Regenerate it with `python scripts/render_social_preview.py` after installing Python Playwright and its Chromium browser. Set `CHROMIUM_PATH` only when selecting an existing browser installation.
 
-The original pixel robot artwork is in `public/art`. Regenerate its SVG stills and 64-frame PNG sprite sheets with `python scripts/draw_pixel_robots.py` using Python with Pillow installed. `PixelRobotics.tsx` and `PixelRobotics.css` play the eight-second loops, with still artwork for reduced-motion settings or when JavaScript is disabled. The artwork uses the page background color and translucent charcoal outlines.
+The ASCII scene sits directly below the description and matches the text column width. It uses the MIT-licensed I2RT YAM model from MuJoCo Menagerie, with six workstations on desktop and two on phones, and faint workstation outlines. Each station performs a different illustrated task: block transfer, stacking, peg insertion, part inspection, button pressing, or sliding a part along a guide. The source revision and license are in `public/licenses/yam-model.txt`. To regenerate the artwork, run `python scripts/prepare_yam_model.py`, serve the repository on `127.0.0.1:5191`, then run `python scripts/render_ascii_arms.py` in an environment with Playwright installed. The renderer script uses the locally installed Chromium path; adjust that path on another machine. Model files are cached in `work/yam-model`; the scene is in `scripts/ascii-yam-render.html` and task paths, props and offline inverse kinematics are in `scripts/yam-tasks.mjs`. Export records path-fitting errors in `work/yam-tasks/motion-report.json`. These are artwork animations, not hardware controllers or validated robot policies.
+
+`AsciiRobotics.tsx` plays the generated 144 text frames at 20 fps. The desktop artwork uses a 320-by-60 character grid; phones use 160 by 48. Animation data is a separate JSON asset, fetched only when the scene is visible. Motion stops offscreen or in a hidden tab and respects reduced-motion and data-saving preferences. Server-rendered stills remain available without JavaScript or if the motion download fails. Three.js and the original model meshes are used only by the artwork generator, not by the page. The older pixel artwork remains in `public/art` for reference.
