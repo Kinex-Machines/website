@@ -197,7 +197,8 @@ p { margin: 0 0 22px; text-wrap: pretty; }
   .intro-page--compact .intro-brand { margin-bottom: 24px; }
   .intro-page--compact .intro-letter { line-height: 1.5; }
   .intro-page--compact .intro-letter > h2 { margin-bottom: 14px; }
-  .intro-page--compact .intro-background { margin: 18px 0; }
+  .intro-page--compact .ascii-robotics { margin: 0; }
+  .intro-page--compact .intro-background { margin: 10px 0 18px; }
   .intro-page--compact .intro-background h2 { margin-bottom: 8px; }
   .intro-page--compact .intro-background li { margin-bottom: 4px; }
   .intro-page--compact .intro-footer { padding-top: 16px; }
@@ -209,7 +210,7 @@ p { margin: 0 0 22px; text-wrap: pretty; }
   .intro-page--compact .intro-brand { margin-bottom: 20px; }
   .intro-page--compact .intro-letter { font-size: 0.875rem; line-height: 1.55; }
   .intro-page--compact .intro-letter > h2 { margin-bottom: 12px; }
-  .intro-page--compact .intro-background { margin: 14px 0; }
+  .intro-page--compact .intro-background { margin: 10px 0 14px; }
   .intro-page--compact .intro-footer { max-width: 640px; padding-top: 10px; }
 }
 

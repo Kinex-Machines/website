@@ -20,7 +20,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
             We’re building physical AI infrastructure so factory workers can teach and deploy
             robots themselves. We believe scaling physical AI depends on forward-deployed data.
             We use worker demonstrations and successes and failures from real deployments to
-            guide simulation experiments and iteratively improve our models.
+            simulate the scenarios and guide simulation experiments to iteratively improve the models.
           </p>
           <AsciiRobotics />
           <section className="intro-background" aria-labelledby="background-title">
