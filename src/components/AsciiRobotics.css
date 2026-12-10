@@ -8,7 +8,15 @@
   color: #363a36;
 }
 
+.ascii-robotics__view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .ascii-robotics pre {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -23,6 +31,7 @@
   -webkit-font-smoothing: auto;
 }
 
+.ascii-robotics__objects { color: #c2372e; }
 .ascii-robotics__compact { display: none; }
 
 @media (max-width: 600px) {

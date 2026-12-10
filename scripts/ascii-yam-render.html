@@ -5,10 +5,12 @@
 <style>
   body { margin: 0; background: #f7f8f7; }
   pre { margin: 0; font: 10px/10px 'Courier New', monospace; color: #555a55; white-space: pre; }
+  #objects { position: absolute; top: 0; left: 0; color: #c2372e; }
   canvas { display: block; width: 1320px; height: 520px; }
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 <pre id="ascii"></pre>
+<pre id="objects"></pre>
 <script type="module">
 import * as THREE from 'three';
 import { STLLoader } from '/node_modules/three/examples/jsm/loaders/STLLoader.js';
@@ -136,22 +138,28 @@ window.renderFrame = (frame, compact = false) => {
   context.clearRect(0, 0, columns, rows);
   context.drawImage(renderer.domElement, 0, 0, columns, rows);
   const pixels = context.getImageData(0, 0, columns, rows).data;
-  const lines = [];
+  const lines = [], objectLines = [];
   for (let y = 0; y < rows; y++) {
-    let line = '';
+    let line = '', objectLine = '';
     for (let x = 0; x < columns; x++) {
       const p = (y * columns + x) * 4;
       const alpha = pixels[p + 3] / 255;
-      const darkness = 1 - pixels[p] / 255;
+      const luminance = .2126 * pixels[p] + .7152 * pixels[p + 1] + .0722 * pixels[p + 2];
+      const darkness = 1 - luminance / 255;
       const weight = alpha * (.44 + .56 * darkness);
       const index = Math.min(glyphs.length - 1, Math.round(weight * (glyphs.length - 1)));
-      line += alpha > .025 ? glyphs[Math.max(1, index)] : ' ';
+      const character = alpha > .025 ? glyphs[Math.max(1, index)] : ' ';
+      const isObject = pixels[p] - pixels[p + 1] > 20 && pixels[p] - pixels[p + 2] > 20;
+      line += isObject ? ' ' : character;
+      objectLine += isObject ? character : ' ';
     }
     lines.push(line.trimEnd());
+    objectLines.push(objectLine.trimEnd());
   }
-  const text = lines.join('\n');
-  document.querySelector('#ascii').textContent = text;
-  return text;
+  const drawing = { mono: lines.join('\n'), objects: objectLines.join('\n') };
+  document.querySelector('#ascii').textContent = drawing.mono;
+  document.querySelector('#objects').textContent = drawing.objects;
+  return drawing;
 };
 window.armSettings = { columns: COLS, rows: ROWS, compactColumns: 160, compactRows: 48, count: FRAMES, fps: 20 };
 window.taskReport = () => robots.map(({task}) => {

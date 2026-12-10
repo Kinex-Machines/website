@@ -7,6 +7,7 @@ const v = a => new THREE.Vector3(...a);
 const ink = new THREE.MeshStandardMaterial({ color: 0x484848, roughness: .8 });
 const metal = new THREE.MeshStandardMaterial({ color: 0x858585, roughness: .65 });
 const pale = new THREE.MeshStandardMaterial({ color: 0xb2b2b2, roughness: .8 });
+const part = new THREE.MeshStandardMaterial({ color: 0xc73b32, roughness: .8 });
 
 function box(parent, size, position, material = metal) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
@@ -32,7 +33,7 @@ function tray(parent, x, z, width = .18, depth = .17) {
 
 export function makeTask(index, station) {
   const task = { index, station, source: [.00, .041, .20], destination: [.25, .041, .04], cache: [], errors: [] };
-  const movingMaterial = metal.clone();
+  const movingMaterial = part.clone();
   movingMaterial.transparent = true;
   task.material = movingMaterial;
   if (index === 0) {
@@ -43,7 +44,7 @@ export function makeTask(index, station) {
     task.name = 'stack blocks';
     task.source = [.17, .034, .18]; task.destination = [.01, .169, .11];
     box(station, [.15, .012, .14], [.01, .006, .11], ink);
-    for (let n = 0; n < 2; n++) box(station, [.065, .065, .065], [.01, .039 + n * .065, .11], pale);
+    for (let n = 0; n < 2; n++) box(station, [.065, .065, .065], [.01, .039 + n * .065, .11], part);
     task.object = box(station, [.065, .065, .065], task.source, movingMaterial);
   } else if (index === 2) {
     task.name = 'insert a peg';
@@ -66,7 +67,7 @@ export function makeTask(index, station) {
     task.source = [.15, .112, .16]; task.destination = [...task.source];
     box(station, [.23, .08, .19], [.15, .04, .16], pale);
     cylinder(station, .055, .02, [.15, .09, .16], ink);
-    task.button = cylinder(station, .034, .024, [.15, .112, .16]);
+    task.button = cylinder(station, .034, .024, [.15, .112, .16], part);
     box(station, [.024, .01, .024], [.22, .086, .11], ink);
   } else {
     task.name = 'slide a part along a guide';
