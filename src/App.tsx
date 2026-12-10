@@ -17,10 +17,14 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         <div className="intro-letter">
           <h2>Physical AI for factories.</h2>
           <p>
-            The people who know the work should be the ones teaching the robots. We’re building
-            physical AI infrastructure that lets factory operators do that through demonstration
-            and everyday language. Our bet is that robots should be easy to teach and within reach
-            of every factory.
+            We’re building physical AI infrastructure to make factory robots easy for workers
+            to teach and deploy.
+          </p>
+          <p>
+            Our bet is that the workers who know the job should be the ones teaching the robots.
+            We’re building a feedback loop: workers demonstrate tasks, we collect data from factory
+            deployments, and we use the successes and failures to guide simulation experiments and
+            improve the models. We believe physical AI will scale through learning from real factory work.
           </p>
           <section className="intro-background" aria-labelledby="background-title">
             <h2 id="background-title">Our background:</h2>
@@ -40,8 +44,9 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
             </ul>
           </section>
           <p>
-            We’re working towards factory pilots. If you run a factory or want to build
-            with us, we’d like to hear from you. Email us at{' '}
+            We’ve signed four SME pilot customers in Penang, Malaysia, and are preparing for our
+            first deployments. If you run a factory or want to build with us, we’d like to hear
+            from you. Email us at{' '}
             <a className="intro-email" href={`mailto:${company.email}`}>
               {company.email}
             </a>
