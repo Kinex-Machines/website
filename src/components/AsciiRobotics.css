@@ -5,7 +5,7 @@
   margin: 12px 0 16px;
   pointer-events: none;
   user-select: none;
-  color: #363a36;
+  color: #000;
 }
 
 .ascii-robotics__view {
@@ -22,7 +22,7 @@
   margin: 0;
   font-family: 'Courier New', Courier, monospace;
   font-size: calc(100cqw / 192);
-  font-weight: 400;
+  font-weight: 700;
   font-variant-ligatures: none;
   line-height: 1;
   letter-spacing: 0;
@@ -31,7 +31,9 @@
   -webkit-font-smoothing: auto;
 }
 
-.ascii-robotics__objects { color: #c2372e; }
+/* Keep tiny monochrome characters free of coloured subpixel fringes. */
+.ascii-robotics__mono { filter: grayscale(1); }
+.ascii-robotics__objects { color: #d90000; }
 .ascii-robotics__compact { display: none; }
 
 @media (max-width: 600px) {
